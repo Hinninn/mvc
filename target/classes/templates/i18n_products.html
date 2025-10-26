@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Products (i18n)</title>
+</head>
+<body>
+<h1>Products (lang: <span th:text="${lang}"></span>)</h1>
+
+<form method="get" th:action="@{/i18n-products}">
+    <label>Language:
+        <select name="lang">
+            <option th:value="EN" th:selected="${lang == 'EN'}">EN</option>
+            <option th:value="VI" th:selected="${lang == 'VI'}">VI</option>
+            <option th:value="JA" th:selected="${lang == 'JA'}">JA</option>
+            <option th:value="FR" th:selected="${lang == 'FR'}">FR</option>
+        </select>
+    </label>
+
+    <label>Search:
+        <input type="text" name="q" th:value="${q}"/>
+    </label>
+
+    <button type="submit">Apply</button>
+</form>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Weight</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="row : ${rows}">
+        <td th:text="${row[0]}">ID</td>
+        <td th:text="${row[1]}">Name</td>
+        <td th:text="${row[2]}">Category</td>
+        <td th:text="${row[3]}">Price</td>
+        <td th:text="${row[4]}">Weight</td>
+    </tr>
+    <tr th:if="${rows.size() == 0}">
+        <td colspan="5">No results</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
